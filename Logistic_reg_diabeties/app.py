@@ -114,6 +114,7 @@ Fill in all patient details and click **Predict**.
 st.write("")
 
 # ---------------------- Prediction ----------------------
+# ---------------------- Prediction ----------------------
 if st.button("🔍 Predict Diabetes"):
 
     features = np.array([[pregnancies,
@@ -132,10 +133,10 @@ if st.button("🔍 Predict Diabetes"):
 
     if prediction[0] == 1:
         st.error("### ⚠ High Risk of Diabetes")
-        st.metric("Probability", f"{probability[0][1]*100:.2f}%")
+        st.write(f"### Probability: {probability[0][1] * 100:.2f}%")
     else:
         st.success("### ✅ Low Risk of Diabetes")
-        st.metric("Probability", f"{probability[0][0]*100:.2f}%")
+        st.write(f"### Probability: {probability[0][0] * 100:.2f}%")
 
 # ---------------------- Footer ----------------------
 st.write("---")
