@@ -54,8 +54,11 @@ h1{
 """, unsafe_allow_html=True)
 
 # ---------------------- Load Model ----------------------
-model = joblib.load("logistic_model.pkl")
+from pathlib import Path
 
+BASE_DIR = Path(__file__).parent
+MODEL_PATH = BASE_DIR / "logistic_model.pkl"
+model = joblib.load(MODEL_PATH)
 # ---------------------- Header ----------------------
 st.markdown("<h1>🩺 Diabetes Prediction System</h1>", unsafe_allow_html=True)
 
